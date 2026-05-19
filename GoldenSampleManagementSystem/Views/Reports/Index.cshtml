@@ -1,0 +1,82 @@
+﻿@model List<GoldenSampleManagementSystem.Models.GoldenSample>
+
+@{
+    ViewData["Title"] = "Golden Sample Reports";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/base-layout.css" />
+<link rel="stylesheet" href="~/css/sidebar.css" />
+<link rel="stylesheet" href="~/css/header.css" />
+<link rel="stylesheet" href="~/css/reports.css" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<div class="dashboard-shell">
+
+    @await Html.PartialAsync("_Sidebar")
+
+    <main class="dashboard-main">
+
+        @await Html.PartialAsync("_TopHeader")
+
+        <section class="report-card">
+
+            <div class="report-title">
+                <h1>Golden Sample Reports</h1>
+                <p>Complete golden sample tracking report with auto-updated status</p>
+            </div>
+
+            <div class="report-table-wrapper">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Line</th>
+                            <th>Station name</th>
+                            <th>Creation date</th>
+                            <th>Creation time</th>
+                            <th>Golden sample number</th>
+                            <th>Golden sample name</th>
+                            <th>Serial number</th>
+                            <th>Shelf life</th>
+                            <th>Expiry date & time</th>
+                            <th>DRI</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Project</td>
+                                <td>@item.Line</td>
+                                <td>@item.StationName</td>
+                                <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                <td>@item.CreatedAt.ToString("hh:mm tt")</td>
+                                <td>@item.GoldenSampleNumber</td>
+                                <td>@item.GoldenSampleName</td>
+                                <td>@item.SerialNumber</td>
+                                <td>@item.ShelfLifeDays days</td>
+                                <td>@item.ExpiryAt.ToString("dd/MM/yyyy hh:mm tt")</td>
+                                <td>@item.DRI</td>
+                                <td>
+                                    <span class="status-badge @item.Status.Replace(" ", "").ToLower()">
+                                        @item.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="~/js/sidebar.js"></script>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35825.156 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoldenSampleManagementSystem", "GoldenSampleManagementSystem\GoldenSampleManagementSystem.csproj", "{BE7F46EF-8905-4B8E-B01D-AC39EFB7FB54}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BE7F46EF-8905-4B8E-B01D-AC39EFB7FB54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE7F46EF-8905-4B8E-B01D-AC39EFB7FB54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE7F46EF-8905-4B8E-B01D-AC39EFB7FB54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE7F46EF-8905-4B8E-B01D-AC39EFB7FB54}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4642A085-8A0B-4272-A60B-55A43098CBC6}
+	EndGlobalSection
+EndGlobal

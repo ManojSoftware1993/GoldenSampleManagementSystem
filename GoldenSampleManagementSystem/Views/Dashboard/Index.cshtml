@@ -1,0 +1,125 @@
+﻿@model GoldenSampleManagementSystem.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Golden Sample Dashboard";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/base-layout.css" />
+<link rel="stylesheet" href="~/css/sidebar.css" />
+<link rel="stylesheet" href="~/css/header.css" />
+<link rel="stylesheet" href="~/css/golden-dashboard.css" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<div class="dashboard-shell">
+
+    @await Html.PartialAsync("_Sidebar")
+    <main class="dashboard-main">
+        @await Html.PartialAsync("_TopHeader")
+        <section class="hero-card">
+            <div class="highlight-grid">
+                <div class="mini-card blue">
+                    <span>Total samples</span>
+                    <h2>@Model.TotalSamples</h2>
+                    <p>All registered samples</p>
+                </div>
+
+                <div class="mini-card green">
+                    <span>Active samples</span>
+                    <h2>@Model.ActiveSamples</h2>
+                    <p>Currently valid</p>
+                </div>
+
+                <div class="mini-card yellow">
+                    <span>Expiring soon</span>
+                    <h2>@Model.ExpiringSoonSamples</h2>
+                    <p>Need verification</p>
+                </div>
+
+                <div class="mini-card red">
+                    <span>Expired samples</span>
+                    <h2>@Model.ExpiredSamples</h2>
+                    <p>Action required</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="table-card glass-card">
+                <div class="section-title red-text">
+                    <h2>Expired sample list</h2>
+                    <span>Critical</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Station name</th>
+                                <th>Expired samples</th>
+                                <th>Golden sample number</th>
+                                <th>Issue responsible DRI</th>
+                                <th>Creation date</th>
+                                <th>Shelf life</th>
+                                <th>Expiry date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ExpiredSamplesList)
+                            {
+                                <tr>
+                                    <td>@item.StationName</td>
+                                    <td>@item.GoldenSampleName</td>
+                                    <td>@item.GoldenSampleNumber</td>
+                                    <td>@item.DRI</td>
+                                    <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.ShelfLifeDays days</td>
+                                    <td>@item.ExpiryAt.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-card glass-card">
+                <div class="section-title yellow-text">
+                    <h2>Expiry soon samples</h2>
+                    <span>Warning</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Station name</th>
+                                <th>Expiring samples</th>
+                                <th>Golden sample number</th>
+                                <th>Issue responsible DRI</th>
+                                <th>Creation date</th>
+                                <th>Shelf life</th>
+                                <th>Expiry date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ExpiringSoonSamplesList)
+                            {
+                                <tr>
+                                    <td>@item.StationName</td>
+                                    <td>@item.GoldenSampleName</td>
+                                    <td>@item.GoldenSampleNumber</td>
+                                    <td>@item.DRI</td>
+                                    <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.ShelfLifeDays days</td>
+                                    <td>@item.ExpiryAt.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="~/js/sidebar.js"></script>

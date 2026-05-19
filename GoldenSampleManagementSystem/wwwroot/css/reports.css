@@ -1,0 +1,90 @@
+﻿.report-card {
+    width: 100%;
+    padding: 28px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.report-title {
+    margin-bottom: 24px;
+}
+
+    .report-title h1 {
+        font-size: 30px;
+        font-weight: 900;
+        color: #ffffff;
+    }
+
+    .report-title p {
+        margin-top: 6px;
+        color: rgba(255,255,255,0.65);
+    }
+
+.report-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 20px;
+}
+
+.report-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+}
+
+    .report-table th {
+        padding: 16px 12px;
+        background: rgba(7, 19, 31, 0.92);
+        color: #ffffff;
+        font-size: 13px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .report-table td {
+        padding: 18px 12px;
+        background: rgba(20, 43, 62, 0.72);
+        color: #ffffff;
+        font-size: 13px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .report-table tbody tr {
+        transition: 0.3s ease;
+    }
+
+        .report-table tbody tr:hover td {
+            background: rgba(72,178,255,0.14);
+        }
+
+.status-badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-block;
+}
+
+    .status-badge.active {
+        background: rgba(47, 196, 125, 0.22);
+        color: #8effc1;
+        border: 1px solid rgba(47, 196, 125, 0.35);
+    }
+
+    .status-badge.expiringsoon {
+        background: rgba(255, 206, 84, 0.22);
+        color: #ffe08a;
+        border: 1px solid rgba(255, 206, 84, 0.35);
+    }
+
+    .status-badge.expired {
+        background: rgba(255, 80, 70, 0.22);
+        color: #ff9a91;
+        border: 1px solid rgba(255, 80, 70, 0.35);
+    }

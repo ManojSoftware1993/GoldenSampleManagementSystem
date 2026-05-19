@@ -1,0 +1,58 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, rgba(54, 144, 255, 0.25), transparent 35%), radial-gradient(circle at 80% 10%, rgba(255, 206, 84, 0.16), transparent 30%), linear-gradient(135deg, #07131f, #10283c, #07131f);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+    padding: 14px 20px 14px 0;
+    gap: 18px;
+}
+
+.dashboard-main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-shell {
+        flex-direction: column;
+        padding: 10px;
+    }
+}
