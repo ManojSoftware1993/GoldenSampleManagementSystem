@@ -6,7 +6,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
     position: relative;
     overflow: hidden;
     animation: headerReveal 0.9s ease forwards;

@@ -88,3 +88,51 @@
         color: #ff9a91;
         border: 1px solid rgba(255, 80, 70, 0.35);
     }
+
+
+.common-pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+#pageNumbers {
+    display: flex;
+    gap: 8px;
+}
+
+    .common-pagination button,
+    #pageNumbers button {
+        min-width: 48px;
+        height: 38px;
+        border: none;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.10);
+        color: #ffffff;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+        #pageNumbers button.active {
+            background: rgba(64,169,255,0.35);
+            box-shadow: 0 0 18px rgba(64,169,255,0.45);
+        }
+
+        .common-pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+.dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 700;
+    font-size: 18px;
+}

@@ -6,6 +6,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<GoldenSampleService>();
 builder.Services.AddHostedService<GoldenSampleStatusBackgroundService>();
+builder.Services.AddHostedService<GoldenSampleExpiryMailBackgroundService>();
 
 var app = builder.Build();
 
