@@ -1,0 +1,240 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #020617;
+    color: white;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top left, rgba(53, 111, 157, 0.25), transparent 35%), radial-gradient(circle at bottom right, rgba(91, 133, 126, 0.18), transparent 35%), linear-gradient( 135deg, #184f67, #174a61, #1a546b, #17465d );
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+.panda {
+    width: 220px;
+    height: 180px;
+    margin: 0 auto -20px;
+    position: relative;
+    z-index: 10;
+}
+
+.ear {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #111827;
+    border-radius: 50%;
+    top: 0;
+}
+
+    .ear.left {
+        left: 25px;
+    }
+
+    .ear.right {
+        right: 25px;
+    }
+
+.face {
+    position: absolute;
+    width: 170px;
+    height: 145px;
+    background: white;
+    border-radius: 50%;
+    left: 50%;
+    top: 25px;
+    transform: translateX(-50%);
+}
+
+.eye-patch {
+    position: absolute;
+    width: 48px;
+    height: 58px;
+    background: #111827;
+    border-radius: 50%;
+    top: 42px;
+}
+
+    .eye-patch.left {
+        left: 30px;
+        transform: rotate(20deg);
+    }
+
+    .eye-patch.right {
+        right: 30px;
+        transform: rotate(-20deg);
+    }
+
+.eye {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 65px;
+    z-index: 5;
+    overflow: hidden;
+}
+
+    .eye.left {
+        left: 52px;
+    }
+
+    .eye.right {
+        right: 52px;
+    }
+
+.pupil {
+    width: 7px;
+    height: 7px;
+    background: #020617;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    transition: 0.08s linear;
+}
+
+.nose {
+    position: absolute;
+    width: 22px;
+    height: 15px;
+    background: #111827;
+    border-radius: 50%;
+    left: 50%;
+    top: 88px;
+    transform: translateX(-50%);
+}
+
+.mouth {
+    position: absolute;
+    width: 32px;
+    height: 18px;
+    border-bottom: 3px solid #111827;
+    border-radius: 50%;
+    left: 50%;
+    top: 100px;
+    transform: translateX(-50%);
+}
+
+.hand {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: #111827;
+    border-radius: 50%;
+    top: 120px;
+    transition: 0.4s;
+}
+
+    .hand.left {
+        left: 18px;
+    }
+
+    .hand.right {
+        right: 18px;
+    }
+
+.panda.hide-eyes .hand.left {
+    top: 60px;
+    left: 42px;
+}
+
+.panda.hide-eyes .hand.right {
+    top: 60px;
+    right: 42px;
+}
+
+.login-card {
+    padding: 55px 35px 35px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+    .login-card h1 {
+        font-size: 34px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    outline: none;
+}
+
+    .form-control:focus {
+        border-color: #38bdf8;
+    }
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient( 90deg, #2563eb, #0891b2, #14b8a6 );
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .login-btn:hover {
+        transform: translateY(-3px);
+    }
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.form-control::placeholder {
+    color: rgba(255,255,255,0.85);
+}
+

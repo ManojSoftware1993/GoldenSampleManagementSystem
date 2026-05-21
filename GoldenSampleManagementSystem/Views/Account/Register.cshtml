@@ -1,0 +1,125 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link href="~/css/login.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="login-page">
+
+        <div class="login-wrapper">
+
+            <div class="panda" id="panda">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+
+                <div class="face">
+                    <div class="eye-patch left"></div>
+                    <div class="eye-patch right"></div>
+
+                    <div class="eye left">
+                        <div class="pupil" id="leftPupil"></div>
+                    </div>
+
+                    <div class="eye right">
+                        <div class="pupil" id="rightPupil"></div>
+                    </div>
+
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+                </div>
+
+                <div class="hand left"></div>
+                <div class="hand right"></div>
+            </div>
+
+            <div class="login-card">
+
+                <h1>User Registration</h1>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="error">@ViewBag.Error</div>
+                }
+
+                <form asp-controller="Account" asp-action="Register" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Enter name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employee ID</label>
+                        <input type="text" id="employeeId" name="employeeId" class="form-control" placeholder="Enter employee id" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm password" required />
+                    </div>
+
+                    <button type="submit" class="login-btn">Register</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const panda = document.getElementById("panda");
+        const nameInput = document.getElementById("name");
+        const employeeInput = document.getElementById("employeeId");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const leftPupil = document.getElementById("leftPupil");
+        const rightPupil = document.getElementById("rightPupil");
+
+        function moveEyes(input) {
+            panda.classList.remove("hide-eyes");
+
+            const length = input.value.length;
+            const moveX = Math.min(length * 0.6, 8);
+            const moveY = Math.min(length * 0.25, 4);
+
+            leftPupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            rightPupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        }
+
+        nameInput.addEventListener("input", () => moveEyes(nameInput));
+        employeeInput.addEventListener("input", () => moveEyes(employeeInput));
+
+        password.addEventListener("focus", () => {
+            panda.classList.add("hide-eyes");
+        });
+
+        confirmPassword.addEventListener("focus", () => {
+            panda.classList.add("hide-eyes");
+        });
+
+        password.addEventListener("blur", () => {
+            panda.classList.remove("hide-eyes");
+        });
+
+        confirmPassword.addEventListener("blur", () => {
+            panda.classList.remove("hide-eyes");
+        });
+    </script>
+
+</body>
+</html>

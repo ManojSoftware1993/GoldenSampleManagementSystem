@@ -64,10 +64,16 @@
     position: relative;
     z-index: 2;
     animation: dateReveal 1s ease forwards;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 }
 
-.header-time {
-    padding: 12px 20px;
+.header-time,
+.header-logout {
+    height: 44px;
+    padding: 0 20px;
     border-radius: 14px;
     background: rgba(255,255,255,0.08);
     color: #fff;
@@ -75,13 +81,22 @@
     font-size: 14px;
     border: 1px solid rgba(255,255,255,0.06);
     transition: 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-    .header-time:hover {
+    .header-time:hover,
+    .header-logout:hover {
         transform: translateY(-3px);
         background: rgba(255,255,255,0.12);
     }
 
+    .header-logout:hover {
+        background: rgba(255, 80, 80, 0.20);
+    }
 
 @keyframes headerReveal {
     from {
