@@ -23,9 +23,49 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <section class="report-card">
 
-            <div class="report-title">
-                <h1>Golden Sample Reports</h1>
-                <p>Complete golden sample tracking report with auto-updated status</p>
+            <div class="report-title report-title-flex">
+                <div class="report-heading-section">
+                    <h1>Golden Sample Reports</h1>
+                    <p>Complete golden sample tracking report with auto-updated status</p>
+                </div>
+
+                <form method="get"
+                      asp-controller="Reports"
+                      asp-action="Index"
+                      class="report-filter-form">
+
+                    <select name="month" onchange="this.form.submit()">
+                        <option value="0">All Months</option>
+                        @for (int m = 1; m <= 12; m++)
+                        {
+                            var monthName = new DateTime(DateTime.Now.Year, m, 1).ToString("MMMM");
+
+                            if (ViewBag.SelectedMonth == m)
+                            {
+                                <option value="@m" selected>@monthName</option>
+                            }
+                            else
+                            {
+                                <option value="@m">@monthName</option>
+                            }
+                        }
+                    </select>
+
+                    <select name="week" onchange="this.form.submit()">
+                        <option value="0">All Weeks</option>
+                        @for (int w = 1; w <= 5; w++)
+                        {
+                            if (ViewBag.SelectedWeek == w)
+                            {
+                                <option value="@w" selected>Week @w</option>
+                            }
+                            else
+                            {
+                                <option value="@w">Week @w</option>
+                            }
+                        }
+                    </select>
+                </form>
             </div>
 
             <div class="report-table-wrapper">
@@ -36,11 +76,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                             <th>Project</th>
                             <th>Line</th>
                             <th>Station name</th>
-                            <th>Creation date & time</th>
                             <th>Golden sample number</th>
                             <th>Golden sample name</th>
                             <th>Serial number</th>
                             <th>Shelf life</th>
+                            <th>Creation date & time</th>
                             <th>Expiry date & time</th>
                             <th>DRI</th>
                             <th>Status</th>
@@ -58,11 +98,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                                 <td>@item.Project</td>
                                 <td>@item.Line</td>
                                 <td>@item.StationName</td>
-                                <td>@item.CreatedAt.ToString("dd/MM/yyyy hh:mm tt")</td>
                                 <td>@item.GoldenSampleNumber</td>
                                 <td>@item.GoldenSampleName</td>
                                 <td>@item.SerialNumber</td>
                                 <td>@item.ShelfLifeDays days</td>
+                                <td>@item.CreatedAt.ToString("dd/MM/yyyy hh:mm tt")</td>
                                 <td>@item.ExpiryAt.ToString("dd/MM/yyyy hh:mm tt")</td>
                                 <td>@item.DRI</td>
                                 <td>
@@ -86,7 +126,67 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     </main>
 
 </div>
+<style>
+    .report-title {
+        width: 100%;
+        margin-bottom: 24px;
+    }
 
+    .report-title-flex {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 20px !important;
+        width: 100% !important;
+    }
+
+    .report-heading-section {
+        flex: 1 !important;
+    }
+
+    .report-filter-form {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 10px !important;
+        margin-left: auto !important;
+        padding-top: 4px !important;
+    }
+
+    .report-filter-form select {
+        width: 160px !important;
+        height: 42px !important;
+        padding: 0 14px !important;
+        background: #0f172a !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255,255,255,0.25) !important;
+        border-radius: 12px !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        outline: none !important;
+    }
+
+    .report-filter-form option {
+        background: #0f172a;
+        color: #ffffff;
+    }
+
+    @@media(max - width: 768px) {
+        .report-title-flex {
+            flex-direction: column !important;
+        }
+
+        .report-filter-form {
+            width: 100% !important;
+            justify-content: flex-start !important;
+            margin-left: 0 !important;
+        }
+
+        .report-filter-form select {
+            width: 100% !important;
+        }
+    }
+</style>
 <script src="~/js/sidebar.js"></script>
 <script>
     const rowsPerPage = 10;

@@ -35,5 +35,7 @@ namespace GoldenSampleManagementSystem.Models
         public DateTime ExpiryAt { get; set; }
 
         public string Status { get; set; } = "Active";
+        public bool IsCurrent { get; set; } = true;
+        public string? TrackingStatus { get; set; }
     }
 }

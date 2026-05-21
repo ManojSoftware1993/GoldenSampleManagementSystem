@@ -110,6 +110,9 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
         string senderEmail = smtp["SenderEmail"];
         string senderName = smtp["SenderName"];
 
+        int minDaysLeft = records.Min(x =>
+            Math.Max(0, (x.ExpiryAt.Date - DateTime.Now.Date).Days));
+
         using var client = new SmtpClient(host, port)
         {
             EnableSsl = enableSsl,
@@ -122,7 +125,7 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
         using var message = new MailMessage
         {
             From = new MailAddress(senderEmail, senderName),
-            Subject = $"Golden Sample Expiring Soon Reminder - {DateTime.Now:dd-MM-yyyy}",
+            Subject = $"Alert: Golden Samples Expiry Due in {minDaysLeft} Days",
             Body = body,
             IsBodyHtml = true
         };
@@ -136,13 +139,35 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
     {
         var sb = new StringBuilder();
 
-        sb.Append(@"
-        <html>
-        <body style='font-family:Arial, sans-serif;'>
-            <h2 style='color:#0f172a;'>Golden Sample Expiring Soon Reminder</h2>
-            <p>Please find below golden samples which are going to expire soon.</p>
+        int minDaysLeft = records.Min(x =>
+            Math.Max(0, (x.ExpiryAt.Date - DateTime.Now.Date).Days));
 
-            <table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse;width:100%;font-size:13px;'>
+        sb.Append($@"
+        <html>
+        <body style='font-family:Arial,sans-serif;color:#1e293b;'>
+
+            <h2 style='color:#0f172a;'>
+                Golden Sample Expiry Reminder
+            </h2>
+
+            <p>Dear Team,</p>
+
+            <p>
+                This is to inform you that the below Golden Samples will expire in 
+                <b style='color:#dc2626;'>{minDaysLeft} days</b>.
+                Kindly review and take necessary action for replacement before the expiry date.
+            </p>
+
+            <p>
+                <b>Days Left for Expiry:</b>
+                <span style='color:#dc2626;font-weight:bold;'>{minDaysLeft} Days</span>
+            </p>
+
+            <table border='1'
+                   cellpadding='8'
+                   cellspacing='0'
+                   style='border-collapse:collapse;width:100%;font-size:13px;'>
+
                 <thead>
                     <tr style='background:#0f172a;color:white;'>
                         <th>S.No</th>
@@ -156,42 +181,55 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
                         <th>Shelf Life</th>
                         <th>Expiring Soon At</th>
                         <th>Expiry At</th>
+                        <th>Days Left</th>
                         <th>DRI</th>
                         <th>Status</th>
                     </tr>
                 </thead>
+
                 <tbody>
         ");
 
-        int sno = 1;
+                int sno = 1;
 
-        foreach (var item in records)
-        {
-            sb.Append($@"
-                <tr>
-                    <td>{sno++}</td>
-                    <td>{item.Project}</td>
-                    <td>{item.Line}</td>
-                    <td>{item.StationName}</td>
-                    <td>{item.CreatedAt:dd-MM-yyyy hh:mm tt}</td>
-                    <td>{item.GoldenSampleNumber}</td>
-                    <td>{item.GoldenSampleName}</td>
-                    <td>{item.SerialNumber}</td>
-                    <td>{item.ShelfLifeDays} days</td>
-                    <td>{item.ExpiringSoonAt:dd-MM-yyyy hh:mm tt}</td>
-                    <td>{item.ExpiryAt:dd-MM-yyyy hh:mm tt}</td>
-                    <td>{item.Dri}</td>
-                    <td>{item.Status}</td>
-                </tr>
+                foreach (var item in records)
+                {
+                    int daysLeft = Math.Max(0, (item.ExpiryAt.Date - DateTime.Now.Date).Days);
+
+                    sb.Append($@"
+                    <tr>
+                        <td>{sno++}</td>
+                        <td>{item.Project}</td>
+                        <td>{item.Line}</td>
+                        <td>{item.StationName}</td>
+                        <td>{item.CreatedAt:dd-MM-yyyy hh:mm tt}</td>
+                        <td>{item.GoldenSampleNumber}</td>
+                        <td>{item.GoldenSampleName}</td>
+                        <td>{item.SerialNumber}</td>
+                        <td>{item.ShelfLifeDays} days</td>
+                        <td>{item.ExpiringSoonAt:dd-MM-yyyy hh:mm tt}</td>
+                        <td>{item.ExpiryAt:dd-MM-yyyy hh:mm tt}</td>
+                        <td style='color:#dc2626;font-weight:bold;'>{daysLeft} Days</td>
+                        <td>{item.Dri}</td>
+                        <td style='color:#d97706;font-weight:bold;'>Expiring Soon</td>
+                    </tr>
+                    ");
+                    }
+
+                    sb.Append(@"
+                    </tbody>
+                </table>
+
+                <br/>
+
+                <p>
+                    Regards,<br/>
+                    Quality Team
+                </p>
+
+            </body>
+            </html>
             ");
-        }
-
-        sb.Append(@"
-                </tbody>
-            </table>
-        </body>
-        </html>
-        ");
 
         return sb.ToString();
     }
@@ -207,29 +245,43 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
         await connection.OpenAsync();
 
         string query = @"
-        SELECT 
-            Id,
-            Project,
-            Line,
-            StationName,
-            CreatedAt,
-            GoldenSampleNumber,
-            GoldenSampleName,
-            SerialNumber,
-            ShelfLifeDays,
-            ExpiringSoonAt,
-            ExpiryAt,
-            Dri,
-            Status
-        FROM GoldenSamples
-        WHERE 
-            ExpiryAt <= GETDATE()
-            AND (
-                LastExpiredReminderSentDate IS NULL
-                OR LastExpiredReminderSentDate < CAST(GETDATE() AS DATE)
-            )
-        ORDER BY ExpiryAt ASC;
-    ";
+            SELECT 
+                gs.Id,
+                gs.Project,
+                gs.Line,
+                gs.StationName,
+                gs.CreatedAt,
+                gs.GoldenSampleNumber,
+                gs.GoldenSampleName,
+                gs.SerialNumber,
+                gs.ShelfLifeDays,
+                gs.ExpiringSoonAt,
+                gs.ExpiryAt,
+                gs.Dri,
+                gs.Status
+            FROM GoldenSamples gs
+            WHERE 
+                CAST(gs.ExpiryAt AS DATE) <= CAST(GETDATE() AS DATE)
+
+                AND (
+                    gs.LastExpiredReminderSentDate IS NULL
+                    OR gs.LastExpiredReminderSentDate < CAST(GETDATE() AS DATE)
+                )
+
+                AND NOT EXISTS
+                (
+                    SELECT 1
+                    FROM GoldenSamples newGs
+                    WHERE 
+                        newGs.Id <> gs.Id
+                        AND LTRIM(RTRIM(newGs.GoldenSampleNumber)) = LTRIM(RTRIM(gs.GoldenSampleNumber))
+                        AND LTRIM(RTRIM(newGs.GoldenSampleName)) = LTRIM(RTRIM(gs.GoldenSampleName))
+                        AND CAST(newGs.ExpiryAt AS DATE) > CAST(GETDATE() AS DATE)
+                        AND newGs.Status <> 'Expired'
+                )
+
+            ORDER BY gs.ExpiryAt ASC;
+            ";
 
         using var command = new SqlCommand(query, connection);
 
@@ -305,7 +357,7 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
         using var message = new MailMessage
         {
             From = new MailAddress(senderEmail, senderName),
-            Subject = $"Golden Sample Expired Alert - {DateTime.Now:dd-MM-yyyy}",
+            Subject = "Alert: Expired Golden Samples - Immediate Action Required",
             Body = body,
             IsBodyHtml = true
         };
@@ -320,25 +372,33 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
         var sb = new StringBuilder();
 
         sb.Append(@"
-    <html>
-    <body style='font-family:Arial,sans-serif;'>
+        <html>
+        <body style='font-family:Arial,sans-serif;color:#1e293b;'>
 
-        <h2 style='color:red;'>
-            Golden Sample Expired Alert
-        </h2>
+            <h2 style='color:#b91c1c;'>
+                Golden Sample Expired Alert
+            </h2>
 
-        <p>
-            Below golden samples are expired.
-        </p>
+            <p>Dear Team,</p>
 
-        <table border='1'
-               cellpadding='8'
-               cellspacing='0'
-               style='border-collapse:collapse;width:100%;font-size:13px;'>
+            <p>
+                This is to inform you that Golden Samples have reached their expiry dates.
+                Kindly review the samples and replace the expired samples from the station
+                to avoid quality issues.
+            </p>
 
-            <thead>
-                <tr style='background:#7f1d1d;color:white;'>
-                    <th>S.No</th>
+            <p>
+                <b>Expired Golden Samples List:</b>
+            </p>
+
+            <table border='1'
+                   cellpadding='8'
+                   cellspacing='0'
+                   style='border-collapse:collapse;width:100%;font-size:13px;'>
+
+                <thead>
+                    <tr style='background:#7f1d1d;color:white;'>
+                        <th>S.No</th>
                         <th>Project</th>
                         <th>Line</th>
                         <th>Station Name</th>
@@ -348,47 +408,54 @@ public class GoldenSampleExpiryMailBackgroundService : BackgroundService
                         <th>Serial Number</th>
                         <th>Shelf Life</th>
                         <th>Expiry At</th>
+                        <th>Expired Days</th>
                         <th>DRI</th>
                         <th>Status</th>
-                </tr>
-            </thead>
+                    </tr>
+                </thead>
 
-            <tbody>
-    ");
-
-        int sno = 1;
-
-        foreach (var item in records)
-        {
-            sb.Append($@"
-            <tr>
-                <td>{sno++}</td>
-                <td>{item.Project}</td>
-                <td>{item.Line}</td>
-                <td>{item.StationName}</td>
-                <td>{item.CreatedAt:dd-MM-yyyy hh:mm tt}</td>
-                <td>{item.GoldenSampleNumber}</td>
-                <td>{item.GoldenSampleName}</td>
-                <td>{item.SerialNumber}</td>
-                <td>{item.ShelfLifeDays} days</td>
-                <td>{item.ExpiryAt:dd-MM-yyyy hh:mm tt}</td>
-                <td>{item.Dri}</td>
-                <td style='color:red;font-weight:bold;'>
-                    Expired
-                </td>
-            </tr>
+                <tbody>
         ");
-        }
 
-        sb.Append(@"
-            </tbody>
-        </table>
+                int sno = 1;
 
-        <br/>
+                foreach (var item in records)
+                {
+                    int expiredDays = Math.Max(0, (DateTime.Now.Date - item.ExpiryAt.Date).Days);
 
-    </body>
-    </html>
-    ");
+                    sb.Append($@"
+                    <tr>
+                        <td>{sno++}</td>
+                        <td>{item.Project}</td>
+                        <td>{item.Line}</td>
+                        <td>{item.StationName}</td>
+                        <td>{item.CreatedAt:dd-MM-yyyy hh:mm tt}</td>
+                        <td>{item.GoldenSampleNumber}</td>
+                        <td>{item.GoldenSampleName}</td>
+                        <td>{item.SerialNumber}</td>
+                        <td>{item.ShelfLifeDays} days</td>
+                        <td>{item.ExpiryAt:dd-MM-yyyy hh:mm tt}</td>
+                        <td style='color:#b91c1c;font-weight:bold;'>{expiredDays} Days</td>
+                        <td>{item.Dri}</td>
+                        <td style='color:red;font-weight:bold;'>Expired</td>
+                    </tr>
+                ");
+                }
+
+                sb.Append(@"
+                </tbody>
+            </table>
+
+            <br/>
+
+            <p>
+                Regards,<br/>
+                Quality Team
+            </p>
+
+        </body>
+        </html>
+        ");
 
         return sb.ToString();
     }
